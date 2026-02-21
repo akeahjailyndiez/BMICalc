@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BMICalc.MainPage"
+             BackgroundColor="#1E1E2E">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+            <Label Text="BMI Calculator"
+                   FontSize="36"
+                   FontAttributes="Bold"
+                   TextColor="#CBA6F7"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Know your Body Mass Index"
+                   FontSize="14"
+                   TextColor="#A6ADC8"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,10"/>
+
+            <!-- Height Input -->
+            <Border BackgroundColor="#313244" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="20">
+                <Border.Stroke>
+                    <SolidColorBrush Color="#45475A"/>
+                </Border.Stroke>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="📏  Height (cm)" TextColor="#A6ADC8" FontSize="13"/>
+                    <Entry x:Name="HeightEntry"
+                           Placeholder="e.g. 170"
+                           PlaceholderColor="#585B70"
+                           TextColor="White"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           Keyboard="Numeric"
+                           BackgroundColor="Transparent"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Weight Input -->
+            <Border BackgroundColor="#313244" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="20">
+                <Border.Stroke>
+                    <SolidColorBrush Color="#45475A"/>
+                </Border.Stroke>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="⚖️  Weight (kg)" TextColor="#A6ADC8" FontSize="13"/>
+                    <Entry x:Name="WeightEntry"
+                           Placeholder="e.g. 65"
+                           PlaceholderColor="#585B70"
+                           TextColor="White"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           Keyboard="Numeric"
+                           BackgroundColor="Transparent"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Calculate Button -->
+            <Button Text="Calculate BMI"
+                    Clicked="OnCalculateClicked"
+                    BackgroundColor="#CBA6F7"
+                    TextColor="#1E1E2E"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    CornerRadius="16"
+                    HeightRequest="55"
+                    Margin="0,10,0,0"/>
+
+            <!-- Result Card -->
+            <Border x:Name="ResultCard"
+                    BackgroundColor="#313244"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="25"
+                    IsVisible="False">
+                <Border.Stroke>
+                    <SolidColorBrush Color="#45475A"/>
+                </Border.Stroke>
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="Your BMI" TextColor="#A6ADC8" FontSize="14" HorizontalTextAlignment="Center"/>
+                    <Label x:Name="BmiValueLabel"
+                           TextColor="White"
+                           FontSize="56"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+                    <Border x:Name="CategoryFrame"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 20"
+                            Padding="12,6"
+                            HorizontalOptions="Center">
+                        <Label x:Name="CategoryLabel"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"/>
+                    </Border>
+                    <Label x:Name="AdviceLabel"
+                           TextColor="#A6ADC8"
+                           FontSize="13"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,8,0,0"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
